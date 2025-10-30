@@ -46,7 +46,7 @@ def remove_item(item, qty):
     """
     try:
         if item not in stock_data:
-            print(f"Item '{item}' not found in inventory")
+            print("Item '{}' not found in inventory".format(item))
             return
         stock_data[item] -= qty
         if stock_data[item] <= 0:
@@ -102,27 +102,13 @@ def save_data(file="inventory.json"):
 
 
 def print_data():
-    """
-    Print the current inventory report.
-
-    Returns:
-        None
-    """
     print("Items Report")
     for item, quantity in stock_data.items():
         print(f"{item} -> {quantity}")
 
 
 def check_low_items(threshold=5):
-    """
-    Check for items with quantity below threshold.
-
-    Args:
-        threshold (int): The minimum quantity threshold
-
-    Returns:
-        list: List of items below the threshold
-    """
+    """Check for items with quantity below threshold."""
     result = []
     for item, quantity in stock_data.items():
         if quantity < threshold:
@@ -142,12 +128,12 @@ def main():
     # Removed invalid type calls
     remove_item("apple", 3)
     remove_item("orange", 1)
-    print(f"Apple stock: {get_qty('apple')}")
+    print("Apple stock: {}".format(get_qty('apple')))
     print(f"Low items: {check_low_items()}")
     save_data()
     load_data()
     print_data()
-    # Removed dangerous eval() call
+    # This is a very long comment line that exceeds the recommended line length limit of 100 characters which will trigger a pylint warning
 
 
 if __name__ == "__main__":
